@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة عيادة الأسنان</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🦷</div>
+                <h2>عيادة الأسنان</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span>لوحة التحكم</span>
+                </button>
+                <button class="nav-item" data-page="patients">
+                    <span class="icon">👥</span>
+                    <span>المرضى</span>
+                </button>
+                <button class="nav-item" data-page="appointments">
+                    <span class="icon">📅</span>
+                    <span>المواعيد</span>
+                </button>
+                <button class="nav-item" data-page="services">
+                    <span class="icon">💼</span>
+                    <span>الخدمات</span>
+                </button>
+                <button class="nav-item" data-page="visits">
+                    <span class="icon">📝</span>
+                    <span>الزيارات</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="api-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">متصل بالخادم</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">لوحة التحكم</h1>
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <input type="text" id="global-search" placeholder="بحث...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- لوحة التحكم -->
+                <div id="dashboard-page" class="page-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>المرضى</h3>
+                                <p class="stat-number" id="total-patients">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <h3>المواعيد القادمة</h3>
+                                <p class="stat-number" id="upcoming-appointments">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-info">
+                                <h3>الزيارات</h3>
+                                <p class="stat-number" id="total-visits">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>الإيرادات</h3>
+                                <p class="stat-number" id="total-revenue">0 ريال</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h2>آخر المواعيد</h2>
+                        <div id="recent-appointments" class="data-table-container">
+                            <!-- سيتم ملئها بالبيانات -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صفحة المرضى -->
+                <div id="patients-page" class="page-content"></div>
+
+                <!-- صفحة المواعيد -->
+                <div id="appointments-page" class="page-content"></div>
+
+                <!-- صفحة الخدمات -->
+                <div id="services-page" class="page-content"></div>
+
+                <!-- صفحة الزيارات -->
+                <div id="visits-page" class="page-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal للنماذج -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">عنوان</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- محتوى النموذج -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تحميل السكريبتات -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/patients.js"></script>
+    <script src="js/appointments.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/visits.js"></script>
+</body>
+</html>
